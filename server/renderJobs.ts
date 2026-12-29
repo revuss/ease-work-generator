@@ -1,6 +1,6 @@
 import { randomUUID } from 'node:crypto';
-import { existsSync, readFileSync } from 'node:fs';
-import { mkdir, rename, rm, writeFile } from 'node:fs/promises';
+
+import { mkdir, rm } from 'node:fs/promises';
 import path from 'node:path';
 import type { ExportJob } from '../src/types/export';
 import { isExportBusy } from '../src/types/export';
@@ -9,7 +9,7 @@ import {
   type VideoProps,
   videoPresets,
 } from '../src/video/config';
-import { parseVideoInput } from './renderInput';
+import { loadSavedExports, saveCompletedExport } from './savedExports';
 
 type InternalJob = {
   data: ExportJob;
@@ -23,45 +23,16 @@ export class RenderJobs {
   private currentId: string | null = null;
 
   constructor(private root: string) {
-    for (const format of Object.keys(videoPresets) as VideoFormat[]) {
-      try {
-        const value: Partial<ExportJob> = JSON.parse(
-          readFileSync(
-            path.join(root, 'out', 'exports', `${format}.json`),
-            'utf8',
-          ),
-        );
-        if (
-          typeof value.id !== 'string' ||
-          !/^[0-9a-f-]{36}$/.test(value.id) ||
-          value.format !== format ||
-          value.status !== 'complete'
-        )
-          continue;
-        const input = parseVideoInput(value);
-        const output = path.join(root, 'out', 'exports', `${value.id}.mp4`);
-        if (!existsSync(output)) continue;
-        const data: ExportJob = {
-          ...input,
-          id: value.id,
-          status: 'complete',
-          progress: 100,
-          message: 'Your video is ready to download.',
-          createdAt: typeof value.createdAt === 'string' ? value.createdAt : '',
-          fileName: `junibot-${format}.mp4`,
-        };
-        this.jobs.set(data.id, { data, output, cancellationRequested: false });
-        if (
-          !this.currentId ||
-          data.createdAt > (this.jobs.get(this.currentId)?.data.createdAt ?? '')
-        )
-          this.currentId = data.id;
-      } catch {
-        /* No completed export saved for this format yet. */
-      }
+    for (const saved of loadSavedExports(root)) {
+      this.jobs.set(saved.data.id, { ...saved, cancellationRequested: false });
+      if (
+        !this.currentId ||
+        saved.data.createdAt >
+          (this.jobs.get(this.currentId)?.data.createdAt ?? '')
+      )
+        this.currentId = saved.data.id;
     }
   }
-
   current(format?: VideoFormat) {
     const active = this.currentId
       ? (this.jobs.get(this.currentId)?.data ?? null)
@@ -165,15 +136,9 @@ export class RenderJobs {
       job.data.status = 'complete';
       job.data.progress = 100;
       job.data.message = 'Your video is ready to download.';
-      const metadata = path.join(
-        this.root,
-        'out',
-        'exports',
-        `${inputProps.format}.json`,
+      await saveCompletedExport(this.root, job.data, job.output).catch(
+        (error) => console.warn('[saved video asset]', error),
       );
-      await writeFile(`${metadata}.tmp`, JSON.stringify(job.data))
-        .then(() => rename(`${metadata}.tmp`, metadata))
-        .catch((error) => console.warn('[export metadata]', error));
     } catch (error) {
       job.data.status = job.cancellationRequested ? 'cancelled' : 'failed';
       job.data.message = job.cancellationRequested

@@ -12,8 +12,9 @@ export default defineConfig({
   },
   server: {
     setup: ({ server }) => {
-      server.middlewares.use(createImageApi(path.resolve('.')));
-      server.middlewares.use(createRenderApi(path.resolve('.')));
+      const projectRoot = path.resolve('.');
+      server.middlewares.use(createImageApi(projectRoot));
+      server.middlewares.use(createRenderApi(projectRoot));
     },
   },
   plugins: [pluginReact({ reactCompiler: true }), pluginTailwindcss()],

@@ -45,3 +45,5 @@ package-lock.json
 npm-shrinkwrap.json
 pnpm-lock.yaml
 yarn.lock
+
+# Application artwork, fonts, logos and completed video assets in assets/ and public/ are tracked.
