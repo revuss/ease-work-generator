@@ -1,0 +1,47 @@
+# Dependencies and package caches
+node_modules/
+.bun/
+.cache/
+
+# Generated builds, renders, downloads and release archives
+/dist/
+/out/
+/output/
+/coverage/
+*.tsbuildinfo
+.rspack-profile-*/
+
+# Local environment values and private keys
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Local logs, temporary files and operating-system metadata
+*.log
+*.log.*
+*.local
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor settings (share extension recommendations only)
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Downloaded local agent skills; project instructions remain tracked
+/.agents/
+/skills-lock.json
+
+# Bun is the project's package manager; keep bun.lock in Git
+package-lock.json
+npm-shrinkwrap.json
+pnpm-lock.yaml
+yarn.lock

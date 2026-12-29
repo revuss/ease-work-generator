@@ -1,0 +1,55 @@
+1
+00:00:00,000 --> 00:00:02,000
+Robotics is more than coding.
+
+2
+00:00:02,000 --> 00:00:05,000
+It starts with curiosity about how things work.
+
+3
+00:00:05,000 --> 00:00:08,000
+Meet Junibot: game-based learning
+
+4
+00:00:08,000 --> 00:00:12,000
+for children in Grades three to five.
+
+5
+00:00:12,000 --> 00:00:15,000
+Build virtual rovers. Explore gears and screws.
+
+6
+00:00:15,000 --> 00:00:18,000
+Try screwdrivers and wrenches.
+
+7
+00:00:18,000 --> 00:00:21,000
+Discover what each part does through playful missions.
+
+8
+00:00:21,000 --> 00:00:24,000
+When a challenge feels tricky,
+
+9
+00:00:24,000 --> 00:00:27,000
+AI offers guidance that stays focused on the activity.
+
+10
+00:00:27,000 --> 00:00:29,000
+A hint. Another try.
+
+11
+00:00:29,000 --> 00:00:32,000
+With browser-based learning and parent progress tracking,
+
+12
+00:00:32,000 --> 00:00:35,000
+you can stay involved in their learning.
+
+13
+00:00:35,000 --> 00:00:37,500
+Junibot. Small parts. Big discoveries.
+
+14
+00:00:37,500 --> 00:00:40,000
+Follow along to learn more.

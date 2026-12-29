@@ -1,0 +1,15 @@
+# Use consistent line endings across Windows, macOS and Linux
+* text=auto eol=lf
+
+# Preserve binary source assets exactly
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.gif binary
+*.avif binary
+*.ico binary
+*.woff binary
+*.woff2 binary
+*.ttf binary
+*.otf binary

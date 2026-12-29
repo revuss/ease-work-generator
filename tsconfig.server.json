@@ -1,0 +1,15 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": ["node"],
+    "strict": true,
+    "lib": ["DOM", "ES2022"]
+  },
+  "include": [
+    "server",
+    "rsbuild.config.ts",
+    "remotion.config.ts",
+    "src/types/export.ts",
+    "src/video/config.ts"
+  ]
+}
